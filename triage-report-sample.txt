@@ -1,0 +1,81 @@
+======================================================================
+  SOC ALERT TRIAGE REPORT
+  Generated: 2026-07-29 21:46:17
+======================================================================
+
+Total alerts: 7  (Critical: 2, High: 2, Medium: 3, Low: 0)
+
+--- Alert 1 --------------------------------------------------
+Severity : CRITICAL
+Category : Brute-Force Login (Succeeded)
+Source   : 203.0.113.55
+Summary  : 9 failed login attempts from 203.0.113.55, followed by a SUCCESSFUL login. This indicates the attacker likely gained access.
+Evidence :
+    Jul 28 22:01:03 web01 sshd[2001]: Failed password for root from 203.0.113.55 port 40211 ssh2
+    Jul 28 22:01:05 web01 sshd[2002]: Failed password for root from 203.0.113.55 port 40212 ssh2
+    Jul 28 22:01:08 web01 sshd[2003]: Failed password for root from 203.0.113.55 port 40213 ssh2
+    Jul 28 22:01:11 web01 sshd[2004]: Failed password for root from 203.0.113.55 port 40214 ssh2
+    Jul 28 22:01:14 web01 sshd[2005]: Failed password for root from 203.0.113.55 port 40215 ssh2
+    Jul 28 22:01:29 web01 sshd[2010]: Accepted password for admin from 203.0.113.55 port 40220 ssh2
+
+--- Alert 2 --------------------------------------------------
+Severity : CRITICAL
+Category : SQL Injection Attempt
+Source   : 203.0.113.88
+Summary  : 3 request(s) from 203.0.113.88 containing SQL injection patterns (e.g. UNION SELECT, OR 1=1, DROP TABLE).
+Evidence :
+    203.0.113.88 - - [28/Jul/2026:14:22:10 +0200] "GET /products?id=1'%20OR%20'1'='1 HTTP/1.1" 500 812
+    203.0.113.88 - - [28/Jul/2026:14:22:15 +0200] "GET /products?id=1%20UNION%20SELECT%20username,password%20FROM%20users-- HTTP/1.1" 500 799
+    203.0.113.88 - - [28/Jul/2026:14:22:21 +0200] "GET /products?id=1;%20DROP%20TABLE%20users;-- HTTP/1.1" 500 799
+
+--- Alert 3 --------------------------------------------------
+Severity : HIGH
+Category : Brute-Force Login (Failed)
+Source   : 198.51.100.9
+Summary  : 5 failed login attempts from 198.51.100.9 with no successful login observed.
+Evidence :
+    Jul 28 22:03:02 web01 sshd[2015]: Failed password for invalid user oracle from 198.51.100.9 port 44110 ssh2
+    Jul 28 22:03:06 web01 sshd[2016]: Failed password for invalid user oracle from 198.51.100.9 port 44111 ssh2
+    Jul 28 22:03:10 web01 sshd[2017]: Failed password for invalid user postgres from 198.51.100.9 port 44112 ssh2
+    Jul 28 22:03:14 web01 sshd[2018]: Failed password for invalid user postgres from 198.51.100.9 port 44113 ssh2
+    Jul 28 22:03:18 web01 sshd[2019]: Failed password for invalid user test from 198.51.100.9 port 44114 ssh2
+
+--- Alert 4 --------------------------------------------------
+Severity : HIGH
+Category : Path Traversal Attempt
+Source   : 198.51.100.44
+Summary  : 3 request(s) from 198.51.100.44 attempting to access files outside the web root (directory traversal / sensitive file access).
+Evidence :
+    198.51.100.44 - - [28/Jul/2026:16:05:01 +0200] "GET /../../../../etc/passwd HTTP/1.1" 404 210
+    198.51.100.44 - - [28/Jul/2026:16:05:03 +0200] "GET /../../../../windows/win.ini HTTP/1.1" 404 210
+    198.51.100.44 - - [28/Jul/2026:16:05:06 +0200] "GET /admin/../../etc/shadow HTTP/1.1" 404 210
+
+--- Alert 5 --------------------------------------------------
+Severity : MEDIUM
+Category : Off-Hours Login
+Source   : 203.0.113.55
+Summary  : Successful login for user 'admin' from 203.0.113.55 at Jul 28 22:01:29 — outside normal business hours.
+Evidence :
+    Jul 28 22:01:29 web01 sshd[2010]: Accepted password for admin from 203.0.113.55 port 40220 ssh2
+
+--- Alert 6 --------------------------------------------------
+Severity : MEDIUM
+Category : Off-Hours Login
+Source   : 41.13.9.201
+Summary  : Successful login for user 'jsmith' from 41.13.9.201 at Jul 29 02:14:55 — outside normal business hours.
+Evidence :
+    Jul 29 02:14:55 web01 sshd[2101]: Accepted password for jsmith from 41.13.9.201 port 33110 ssh2
+
+--- Alert 7 --------------------------------------------------
+Severity : MEDIUM
+Category : Reconnaissance / Directory Scanning
+Source   : 192.0.2.77
+Summary  : 192.0.2.77 requested 8 distinct paths in quick succession, 7 of which returned 404 — consistent with automated scanning for admin panels, config files, or backups.
+Evidence :
+    192.0.2.77 - - [28/Jul/2026:18:40:01 +0200] "GET /admin HTTP/1.1" 404 210
+    192.0.2.77 - - [28/Jul/2026:18:40:02 +0200] "GET /phpmyadmin HTTP/1.1" 404 210
+    192.0.2.77 - - [28/Jul/2026:18:40:03 +0200] "GET /wp-admin HTTP/1.1" 404 210
+    192.0.2.77 - - [28/Jul/2026:18:40:04 +0200] "GET /.env HTTP/1.1" 404 210
+    192.0.2.77 - - [28/Jul/2026:18:40:05 +0200] "GET /config.php HTTP/1.1" 404 210
+    192.0.2.77 - - [28/Jul/2026:18:40:06 +0200] "GET /.git/config HTTP/1.1" 404 210
+

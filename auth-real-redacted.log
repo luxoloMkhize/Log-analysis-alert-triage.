@@ -1,0 +1,62 @@
+2026-08-04T17:00:50.186813+00:00 host01 systemd-logind[1410]: New seat seat0.
+2026-08-04T17:00:50.186816+00:00 host01 systemd-logind[1410]: Watching system buttons on /dev/input/event0 (Power Button)
+2026-08-04T17:00:50.186817+00:00 host01 systemd-logind[1410]: Watching system buttons on /dev/input/event1 (Sleep Button)
+2026-08-04T17:00:50.186818+00:00 host01 systemd-logind[1410]: Watching system buttons on /dev/input/event2 (AT Translated Set 2 keyboard)
+2026-08-04T17:00:51.130988+00:00 host01 passwd[1757]: password for 'user01' changed by 'root'
+2026-08-04T17:00:53.435031+00:00 host01 gdm-launch-environment]: pam_unix(gdm-launch-environment:session): session opened for user gdm-greeter(uid=60578) by (uid=0)
+2026-08-04T17:00:53.463273+00:00 host01 systemd-logind[1410]: New session 'c1' of user 'gdm-greeter' with class 'greeter' and type 'wayland'.
+2026-08-04T17:00:53.517346+00:00 host01 (systemd): pam_unix(systemd-user:session): session opened for user gdm-greeter(uid=60578) by gdm-greeter(uid=0)
+2026-08-04T17:00:53.519479+00:00 host01 systemd-logind[1410]: New session '1' of user 'gdm-greeter' with class 'manager-early' and type 'unspecified'.
+2026-08-04T17:04:29.558685+00:00 host01 CRON[2699]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+2026-08-04T17:04:29.561859+00:00 host01 CRON[2699]: pam_unix(cron:session): session closed for user root
+2026-08-04T17:04:29.567055+00:00 host01 CRON[2702]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+2026-08-04T17:04:29.569453+00:00 host01 CRON[2702]: pam_unix(cron:session): session closed for user root
+2026-08-04T17:04:36.227050+00:00 host01 gdm-password]: gkr-pam: unable to locate daemon control file
+2026-08-04T17:04:36.227611+00:00 host01 gdm-password]: gkr-pam: stashed password to try later in open session
+2026-08-04T17:04:36.246177+00:00 host01 gdm-password]: pam_unix(gdm-password:session): session opened for user user01(uid=1000) by user01(uid=0)
+2026-08-04T17:04:36.262814+00:00 host01 systemd-logind[1410]: New session '4' of user 'user01' with class 'user' and type 'wayland'.
+2026-08-04T17:04:36.312112+00:00 host01 (systemd): pam_unix(systemd-user:session): session opened for user user01(uid=1000) by user01(uid=0)
+2026-08-04T17:04:36.314789+00:00 host01 systemd-logind[1410]: New session '5' of user 'user01' with class 'manager' and type 'unspecified'.
+2026-08-04T17:04:36.581975+00:00 host01 gdm-password]: gkr-pam: unlocked login keyring
+2026-08-04T17:04:43.116056+00:00 host01 gdm-launch-environment]: pam_unix(gdm-launch-environment:session): session closed for user gdm-greeter
+2026-08-04T17:04:43.132390+00:00 host01 systemd-logind[1410]: Session c1 logged out. Waiting for processes to exit.
+2026-08-04T17:04:43.138583+00:00 host01 systemd-logind[1410]: Removed session c1.
+2026-08-04T17:04:47.931286+00:00 host01 pkexec: pam_unix(polkit-1:session): session opened for user root(uid=0) by user01(uid=1000)
+2026-08-04T17:04:47.933086+00:00 host01 pkexec[4631]: user01: Executing command [USER=root] [TTY=unknown] [CWD=/home/user01] [COMMAND=/usr/lib/update-notifier/package-system-locked]
+2026-08-04T17:04:53.254608+00:00 host01 systemd-logind[1410]: Removed session 1.
+2026-08-04T17:08:44.620936+00:00 host01 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by user01(uid=1000)
+2026-08-04T17:08:44.621256+00:00 host01 sudo: user01 : TTY=/dev/pts/0 ; PWD=/home/user01 ; USER=root ; COMMAND=/usr/bin/apt update
+2026-08-04T17:10:50.846380+00:00 host01 sudo: pam_unix(sudo:session): session closed for user root
+2026-08-04T17:10:53.377071+00:00 host01 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by user01(uid=1000)
+2026-08-04T17:10:53.377217+00:00 host01 sudo: user01 : TTY=/dev/pts/2 ; PWD=/home/user01 ; USER=root ; COMMAND=/usr/bin/apt install wireshark -y
+2026-08-04T17:13:42.982500+00:00 host01 pkexec: pam_unix(polkit-1:session): session opened for user root(uid=0) by user01(uid=1000)
+2026-08-04T17:13:42.985746+00:00 host01 pkexec[8554]: user01: Executing command [USER=root] [TTY=unknown] [CWD=/home/user01] [COMMAND=/usr/lib/update-notifier/package-system-locked]
+2026-08-04T17:17:01.580675+00:00 host01 CRON[8916]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+2026-08-04T17:17:01.589262+00:00 host01 CRON[8916]: pam_unix(cron:session): session closed for user root
+2026-08-04T17:17:55.471281+00:00 host01 groupadd[9693]: group added to /etc/group: name=wireshark, GID=115
+2026-08-04T17:17:55.475678+00:00 host01 groupadd[9693]: group added to /etc/gshadow: name=wireshark
+2026-08-04T17:17:55.476647+00:00 host01 groupadd[9693]: new group: name=wireshark, GID=115
+2026-08-04T17:18:01.711608+00:00 host01 sudo: pam_unix(sudo:session): session closed for user root
+2026-08-04T17:19:24.620245+00:00 host01 systemd-logind[1410]: The system will suspend now!
+2026-08-04T17:19:24.648812+00:00 host01 gdm-password]: pam_unix(gdm-password:auth): conversation failed
+2026-08-04T17:23:03.196114+00:00 host01 systemd-logind[1410]: Operation 'suspend' finished.
+2026-08-04T17:23:16.270250+00:00 host01 gnome-keyring-daemon[3062]: couldn't initialize slot with master password: The password or PIN is incorrect
+2026-08-04T17:23:16.273253+00:00 host01 gdm-password]: gkr-pam: unlocked login keyring
+2026-08-04T17:23:20.730385+00:00 host01 pkexec: pam_unix(polkit-1:session): session opened for user root(uid=0) by user01(uid=1000)
+2026-08-04T17:23:20.732810+00:00 host01 pkexec[10656]: user01: Executing command [USER=root] [TTY=unknown] [CWD=/home/user01] [COMMAND=/usr/lib/update-notifier/package-system-locked]
+2026-08-04T17:26:18.136856+00:00 host01 pkexec: pam_unix(polkit-1:session): session opened for user root(uid=0) by user01(uid=1000)
+2026-08-04T17:26:18.138735+00:00 host01 pkexec[11247]: user01: Executing command [USER=root] [TTY=unknown] [CWD=/home/user01] [COMMAND=/usr/lib/update-notifier/package-system-locked]
+2026-08-04T17:30:01.655423+00:00 host01 CRON[11285]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+2026-08-04T17:30:01.665176+00:00 host01 CRON[11285]: pam_unix(cron:session): session closed for user root
+2026-08-04T17:42:52.676834+00:00 host01 gdm-password]: pam_unix(gdm-password:auth): conversation failed
+2026-08-04T17:42:52.677344+00:00 host01 gdm-password]: pam_unix(gdm-password:auth): auth could not identify password for [user01]
+2026-08-04T17:44:54.353024+00:00 host01 gnome-keyring-daemon[3062]: couldn't initialize slot with master password: The password or PIN is incorrect
+2026-08-04T17:44:54.355709+00:00 host01 gdm-password]: gkr-pam: unlocked login keyring
+2026-08-04T17:59:01.033949+00:00 host01 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by user01(uid=1000)
+2026-08-04T17:59:01.040891+00:00 host01 sudo: user01 : TTY=/dev/pts/1 ; PWD=/home/user01/Documents/log-analysis-project ; USER=root ; COMMAND=/usr/bin/cat /var/log/auth.log
+2026-08-04T17:59:01.049118+00:00 host01 sudo: pam_unix(sudo:session): session closed for user root
+2026-08-04T18:00:03.423368+00:00 host01 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by user01(uid=1000)
+2026-08-04T18:00:03.426894+00:00 host01 sudo: user01 : TTY=/dev/pts/1 ; PWD=/home/user01/Documents/log-analysis-project ; USER=root ; COMMAND=/usr/bin/journalctl -u ssh
+2026-08-04T18:00:03.456782+00:00 host01 sudo: pam_unix(sudo:session): session closed for user root
+2026-08-04T18:03:15.569618+00:00 host01 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by user01(uid=1000)
+2026-08-04T18:03:15.575856+00:00 host01 sudo: user01 : TTY=/dev/pts/1 ; PWD=/home/user01/Documents/log-analysis-project ; USER=root ; COMMAND=/usr/bin/cp /var/log/auth.log /home/user01/Documents/log-analysis-project/auth.log
